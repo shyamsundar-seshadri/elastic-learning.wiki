@@ -119,11 +119,22 @@ Alternate way
 `}`
 
 Both words must:
-GET bank/_search
-{
-   "query": {
-    "match": {
-      "address":{"query" : "295 Lane", "operator": "and"}
-    }
-  }
-}
+`GET bank/_search`
+`{`
+   `"query": {`
+    `"match": {`
+      `"address":{"query" : "295 Lane", "operator": "and"}`
+    `}`
+  `}`
+`}`
+
+Multi Search
+`GET bank/_search`
+`{`
+   `"query": {`
+    `"multi_match": {`
+      `"query": "dale adam",`
+      `"fields": ["firstname", "lastname"]`
+    `}`
+  `}`
+`}`
