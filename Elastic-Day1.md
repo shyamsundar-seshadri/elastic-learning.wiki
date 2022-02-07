@@ -7,7 +7,8 @@ Go To Kibana Dev Tools
 `GET _cat/indices?v`
 
 `PUT employee/_doc/1`
-```{
+```
+{
   "Name": "Shyam",
   "empid": 1
 }
