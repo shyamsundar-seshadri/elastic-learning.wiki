@@ -161,3 +161,28 @@ Both words must:
      `}`
    `}`
 `}`
+
+
+## Compound Search
+
+State is DC, Age is 39 and Balance is above 5000
+`GET bank/_search`
+`{`
+  `"query": {`
+    `"bool":{`
+        `"must": [`
+         `{ "match": {"age": "39" }},`
+         `{"match": {"state": "DC"}}`
+        `],`
+        `"filter": [`
+          `{`
+            `"range": {`
+              `"balance": {`
+                `"lte": 5000`
+              `}`
+            `}`
+          `}`
+          `]`
+      `}`
+  `}`
+`}`
