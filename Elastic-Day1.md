@@ -96,3 +96,13 @@ https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html
 ## To Delete 
 `DELETE bank`
 `GET bank/account/_count`
+
+To search for both Madison and street
+`GET bank/_search`
+`{`
+   `"query": {`
+    `"match": {`
+      `"address": "Madison street"`
+    `}`
+  `}`
+`}`
