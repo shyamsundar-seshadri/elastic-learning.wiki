@@ -141,12 +141,12 @@ Both words must:
 `}`
 
 ## receive only required fields
-GET bank/_search?_source_includes=age,gender
-{
-   "query": {
-    "multi_match": {
-      "query": "dale adam",
-      "fields": ["firstname", "lastname"]
-    }
-  }
-}
+`GET bank/_search?_source_includes=age,gender`
+`{`
+   `"query": {`
+    `"multi_match": {`
+      `"query": "dale adam",`
+      `"fields": ["firstname", "lastname"]`
+    `}`
+  `}`
+`}`
