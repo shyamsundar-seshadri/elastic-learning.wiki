@@ -2,93 +2,97 @@
 # Basic Commands
 Go To Kibana Dev Tools
 
-GET _cat/health?v
+`GET _cat/health?v`
 
-GET _cat/indices?v
+`GET _cat/indices?v`
 
-PUT employee/_doc/1
-{
-  "Name": "Shyam",
-  "empid": 1
-}
+`PUT employee/_doc/1`
+`{`
+  `"Name": "Shyam",`
+  `"empid": 1`
+`}`
 
-GET employee/_mapping
+`GET employee/_mapping`
 
-GET employee/_doc/1
+`GET employee/_doc/1`
 
-PUT employee/_doc/2
-{
-  "Name": "Shyamsundar",
-  "empid": 2,
-  "Address": "Chennai"
-}
-
-
-GET employee/_doc/2
-
-GET employee/_search/
-
-GET employee/_search
-{
-  "query": {
-    "match": {
-      "empid": 1
-    }
-  }
-}
+`PUT employee/_doc/2`
+`{`
+  `"Name": "Shyamsundar",`
+  `"empid": 2,`
+  `"Address": "Chennai"`
+`}`
 
 
-POST employee/_doc/2
-{
-  "Name": "Shyamsundar",
-  "empid": 2,
-  "Address": "Chennai,TN"
-}
+`GET employee/_doc/2`
 
-GET employee/_search
-{
-  "query": {
-    "match": {
-      "empid": 2
-    }
-  }
-}
+`GET employee/_search/`
+
+`GET employee/_search`
+`{`
+  `"query": {`
+    `"match": {`
+      `"empid": 1`
+    `}`
+  `}`
+`}`
+
+
+`POST employee/_doc/2`
+`{`
+  `"Name": "Shyamsundar",`
+  `"empid": 2,`
+  `"Address": "Chennai,TN"`
+`}`
+
+`GET employee/_search`
+`{`
+  `"query": {`
+    `"match": {`
+      `"empid": 2`
+    `}`
+  `}`
+`}`
 
 ## Insert Name, age, Address, Designation
-POST employee/_doc
-{
-  "Name": "Shyamsundar",
-  "age": 30,
-  "Address": "Chennai",
-  "Designation": "Senior SDE"
-}
+`POST employee/_doc`
+`{`
+  `"Name": "Shyamsundar",`
+  `"age": 30,`
+  `"Address": "Chennai",`
+  `"Designation": "Senior SDE"`
+`}`
 
 
-GET employee/_search
-{
-  "query": {
-    "match": {
-      "Name": "Shyamsundar"
-    }
-  }
-}
+`GET employee/_search`
+`{`
+  `"query": {`
+    `"match": {`
+      `"Name": "Shyamsundar"`
+    `}`
+  `}`
+`}`
 
 ## To get settings
-GET employee/_settings
+`GET employee/_settings`
 
 
 # Bulk Upload
-Referencehttps://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html
+Reference
+https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html
 
 ## Upload the file using powershell
-Invoke-RestMethod "http://localhost:9200/bank/account/_bulk?pretty" -Method Post -ContentType "application/x-ndjson" -InFile "accounts.json"
+`Invoke-RestMethod "http://localhost:9200/bank/account/_bulk?pretty" -Method Post -ContentType "application/x-ndjson" -InFile "accounts.json"`
 
 ## commands to check whether bulk is successful in Kibana
-GET bank/account/_search
+`GET bank/account/_search`
 
-GET bank/account/18
+`GET bank/account/18`
 
 ## To get count
-GET bank/account/_count
+`GET bank/account/_count`
 
-GET bank/account/_count
+
+## To Delete 
+`DELETE bank`
+`GET bank/account/_count`
