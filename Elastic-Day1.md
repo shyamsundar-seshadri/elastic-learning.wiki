@@ -186,3 +186,17 @@ State is DC, Age is 39 and Balance is above 5000
       `}`
   `}`
 `}`
+
+Employer - Fibrodyne, City - Shepersville, Gender - M
+`GET bank/_search`
+```{
+  "query": {
+    "bool":{
+        "must": [
+         { "match": {"employer": "Fibrodyne" }},
+         { "match": {"city": "Shepardsville" }},
+          { "match": {"gender": "M" }}
+        ]
+      }
+  }
+}```
