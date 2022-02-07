@@ -54,7 +54,7 @@ Go To Kibana Dev Tools
   `}`
 `}`
 
-## Insert Name, age, Address, Designation
+Insert Name, age, Address, Designation
 `POST employee/_doc`
 `{`
   `"Name": "Shyamsundar",`
