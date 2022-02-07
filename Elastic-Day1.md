@@ -73,7 +73,7 @@ Insert Name, age, Address, Designation
   `}`
 `}`
 
-## To get settings
+To get settings
 `GET employee/_settings`
 
 
@@ -97,7 +97,8 @@ https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html
 `DELETE bank`
 `GET bank/account/_count`
 
-## Searches Advanced
+# Searches Advanced
+## Search more than one word
 To search for both Madison and street
 `GET bank/_search`
 `{`
@@ -108,7 +109,7 @@ To search for both Madison and street
   `}`
 `}`
 
-Alternate way
+## Alternate way Search
 `GET bank/_search`
 `{`
    `"query": {`
@@ -128,7 +129,7 @@ Both words must:
   `}`
 `}`
 
-Multi Search
+## Multi Search
 `GET bank/_search`
 `{`
    `"query": {`
