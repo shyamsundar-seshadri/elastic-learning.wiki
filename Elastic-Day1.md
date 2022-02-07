@@ -150,3 +150,14 @@ Both words must:
     `}`
   `}`
 `}`
+
+## Exclude records having Key word
+`GET bank/_search`
+`{`
+   `"query": {`
+     `"query_string": {`
+       `"default_field": "address",`
+       `"query": "street NOT Bristol"`
+     `}`
+   `}`
+`}`
