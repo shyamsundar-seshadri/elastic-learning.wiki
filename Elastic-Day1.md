@@ -70,3 +70,23 @@ GET employee/_search
     }
   }
 }
+
+#To get settings
+GET employee/_settings
+
+
+# Bulk Upload
+# https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html
+
+#Upload the file using powershell
+Invoke-RestMethod "http://localhost:9200/bank/account/_bulk?pretty" -Method Post -ContentType "application/x-ndjson" -InFile "accounts.json"
+
+# commands to check whether bulk is successful in Kibana
+GET bank/account/_search
+
+GET bank/account/18
+
+#To get count
+GET bank/account/_count
+
+GET bank/account/_count
