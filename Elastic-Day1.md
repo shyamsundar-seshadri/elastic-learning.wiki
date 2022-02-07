@@ -33,5 +33,21 @@ GET employee/_search
       "empid": 1
     }
   }
-  
+}
+
+
+POST employee/_doc/2
+{
+  "Name": "Shyamsundar",
+  "empid": 2,
+  "Address": "Chennai,TN"
+}
+
+GET employee/_search
+{
+  "query": {
+    "match": {
+      "empid": 2
+    }
+  }
 }
