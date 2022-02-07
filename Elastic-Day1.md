@@ -70,7 +70,7 @@ Insert Name, age, Address, Designation
   "Address": "Chennai",
   "Designation": "Senior SDE"
 }
-
+```
 
 `GET employee/_search`
 ```
@@ -81,7 +81,7 @@ Insert Name, age, Address, Designation
     }
   }
 }
-
+```
 To get settings
 `GET employee/_settings`
 
