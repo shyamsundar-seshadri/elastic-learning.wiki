@@ -17,11 +17,13 @@ Go To Kibana Dev Tools
 `GET employee/_doc/1`
 
 `PUT employee/_doc/2`
-`{`
-  `"Name": "Shyamsundar",`
-  `"empid": 2,`
-  `"Address": "Chennai"`
-`}`
+```
+{
+  "Name": "Shyamsundar",
+  "empid": 2,
+  "Address": "Chennai"
+}
+```
 
 
 `GET employee/_doc/2`
@@ -29,49 +31,56 @@ Go To Kibana Dev Tools
 `GET employee/_search/`
 
 `GET employee/_search`
-`{`
-  `"query": {`
-    `"match": {`
-      `"empid": 1`
-    `}`
-  `}`
-`}`
+```
+{
+  "query": {
+    "match": {
+      "empid": 1
+    }
+  }
+}
+```
 
 
 `POST employee/_doc/2`
-`{`
-  `"Name": "Shyamsundar",`
-  `"empid": 2,`
-  `"Address": "Chennai,TN"`
-`}`
+```
+{
+  "Name": "Shyamsundar",
+  "empid": 2,
+  "Address": "Chennai,TN"
+}
+```
 
 `GET employee/_search`
-`{`
-  `"query": {`
-    `"match": {`
-      `"empid": 2`
-    `}`
-  `}`
-`}`
-
+```
+{
+  "query": {
+    "match": {
+      "empid": 2
+    }
+  }
+}
+```
 Insert Name, age, Address, Designation
 `POST employee/_doc`
-`{`
-  `"Name": "Shyamsundar",`
-  `"age": 30,`
-  `"Address": "Chennai",`
-  `"Designation": "Senior SDE"`
-`}`
+```
+{
+  "Name": "Shyamsundar",
+  "age": 30,
+  "Address": "Chennai",
+  "Designation": "Senior SDE"
+}
 
 
 `GET employee/_search`
-`{`
-  `"query": {`
-    `"match": {`
-      `"Name": "Shyamsundar"`
-    `}`
-  `}`
-`}`
+```
+{
+  "query": {
+    "match": {
+      "Name": "Shyamsundar"
+    }
+  }
+}
 
 To get settings
 `GET employee/_settings`
@@ -101,95 +110,110 @@ https://www.elastic.co/guide/en/kibana/6.8/tutorial-load-dataset.html
 ## Search more than one word
 To search for both Madison and street
 `GET bank/_search`
-`{`
-   `"query": {`
-    `"match": {`
-      `"address": "Madison street"`
-    `}`
-  `}`
-`}`
+```
+{
+   "query": {
+    "match": {
+      "address": "Madison street"
+    }
+  }
+}
+```
 
 ## Alternate way Search
 `GET bank/_search`
-`{`
-   `"query": {`
-    `"match": {`
-      `"address":{"query" : "lane street", "operator": "or"}`
-    `}`
-  `}`
-`}`
+```
+{
+   "query": {
+    "match": {
+      "address":{"query" : "lane street", "operator": "or"}
+    }
+  }
+}
+```
 
 Both words must:
 `GET bank/_search`
-`{`
-   `"query": {`
-    `"match": {`
-      `"address":{"query" : "295 Lane", "operator": "and"}`
-    `}`
-  `}`
-`}`
+```
+{
+   "query": {
+    "match": {
+      "address":{"query" : "295 Lane", "operator": "and"}
+    }
+  }
+}
+```
 
 ## Multi Search
 `GET bank/_search`
-`{`
-   `"query": {`
-    `"multi_match": {`
-      `"query": "dale adam",`
-      `"fields": ["firstname", "lastname"]`
-    `}`
-  `}`
-`}`
+```
+{
+   "query": {
+    "multi_match": {
+      "query": "dale adam",
+      "fields": ["firstname", "lastname"]
+    }
+  }
+}
+```
 
 ## receive only required fields
 `GET bank/_search?_source_includes=age,gender`
-`{`
-   `"query": {`
-    `"multi_match": {`
-      `"query": "dale adam",`
-      `"fields": ["firstname", "lastname"]`
-    `}`
-  `}`
-`}`
+
+```
+{
+   "query": {
+    "multi_match": {
+      "query": "dale adam",
+      "fields": ["firstname", "lastname"]
+    }
+  }
+}
+```
 
 ## Exclude records having Key word
 `GET bank/_search`
-`{`
-   `"query": {`
-     `"query_string": {`
-       `"default_field": "address",`
-       `"query": "street OR lane NOT Bristol"`
-     `}`
-   `}`
-`}`
-
+```
+{
+   "query": {
+     "query_string": {
+       "default_field": "address",
+       "query": "street OR lane NOT Bristol"
+     }
+   }
+}
+```
 
 ## Compound Search
 
 State is DC, Age is 39 and Balance is above 5000
 `GET bank/_search`
-`{`
-  `"query": {`
-    `"bool":{`
-        `"must": [`
-         `{ "match": {"age": "39" }},`
-         `{"match": {"state": "DC"}}`
-        `],`
-        `"filter": [`
-          `{`
-            `"range": {`
-              `"balance": {`
-                `"lte": 5000`
-              `}`
-            `}`
-          `}`
-          `]`
-      `}`
-  `}`
-`}`
+```
+{
+  "query": {
+    "bool":{
+        "must": [
+         { "match": {"age": "39" }},
+         {"match": {"state": "DC"}}
+        ],
+        "filter": [
+          {
+            "range": {
+              "balance": {
+                "lte": 5000
+             }
+           }
+          }
+          ]
+      }
+  }
+}
+```
 
 Employer - Fibrodyne, City - Shepersville, Gender - M
 `GET bank/_search`
-```{
+``` 
+{
   "query": {
     "bool":{
         "must": [
@@ -199,4 +223,5 @@ Employer - Fibrodyne, City - Shepersville, Gender - M
         ]
       }
   }
-}```
+}
+```
