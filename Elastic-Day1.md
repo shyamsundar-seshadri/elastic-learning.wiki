@@ -51,3 +51,22 @@ GET employee/_search
     }
   }
 }
+
+#Insert Name, age, Address, Designation
+POST employee/_doc
+{
+  "Name": "Shyamsundar",
+  "age": 30,
+  "Address": "Chennai",
+  "Designation": "Senior SDE"
+}
+
+
+GET employee/_search
+{
+  "query": {
+    "match": {
+      "Name": "Shyamsundar"
+    }
+  }
+}
