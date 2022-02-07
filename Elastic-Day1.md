@@ -157,7 +157,7 @@ Both words must:
    `"query": {`
      `"query_string": {`
        `"default_field": "address",`
-       `"query": "street NOT Bristol"`
+       `"query": "street OR lane NOT Bristol"`
      `}`
    `}`
 `}`
