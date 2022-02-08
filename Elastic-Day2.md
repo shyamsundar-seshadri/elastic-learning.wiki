@@ -21,9 +21,10 @@ From Powershell
 `Invoke-RestMethod "http://localhost:9200/shakespeare/_bulk?pretty" -Method Post -ContentType "application/x-ndjson" -InFile ".\shakespeare_6.0.json"`
 
 In kibana
-GET shakespeare/_settings
+`GET shakespeare/_settings`
 
-GET shakespeare/_search
+`GET shakespeare/_search`
+```
   {
   "query": {
     "span_near": {
@@ -36,9 +37,9 @@ GET shakespeare/_search
     }
   }
 }
-
-GET shakespeare/_search
-  {
+```
+`GET shakespeare/_search`
+``` {
   "query": {
     "span_near": {
       "clauses": [
@@ -50,14 +51,15 @@ GET shakespeare/_search
     }
   }
 }
+```
+`GET shakespeare/_count`
 
-GET shakespeare/_count
-
-GET shakespeare/_search
-{
+`GET shakespeare/_search`
+```{
   "sort": [
     {
       "line_number.keyword": "desc"
     }
   ]
 }
+```
