@@ -39,7 +39,8 @@ In kibana
 }
 ```
 `GET shakespeare/_search`
-``` {
+``` 
+{
   "query": {
     "span_near": {
       "clauses": [
@@ -55,7 +56,8 @@ In kibana
 `GET shakespeare/_count`
 
 `GET shakespeare/_search`
-```{
+```
+{
   "sort": [
     {
       "line_number.keyword": "desc"
