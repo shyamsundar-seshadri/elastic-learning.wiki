@@ -1,0 +1,1 @@
+SocieteGenerale , Societe Generale, Socgen => SG
